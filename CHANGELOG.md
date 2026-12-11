@@ -33,3 +33,5 @@
 - Setup card title is now "First time setup runs for 8 days".
 
 - Mobile: fixed the setup card being unreachable (the app blocked scroll from reaching the page). Scrolling past the end of the app now continues down the page.
+
+- Locked the theme to light; it no longer follows the device dark mode.
