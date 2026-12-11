@@ -35,3 +35,5 @@
 - Mobile: fixed the setup card being unreachable (the app blocked scroll from reaching the page). Scrolling past the end of the app now continues down the page.
 
 - Locked the theme to light; it no longer follows the device dark mode.
+
+- Mobile: brought back the phone frame (bezel, notch, status bar), sized to fit the screen with the pinned button inside it; demo toggle labels stay on one line.
