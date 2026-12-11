@@ -31,3 +31,5 @@
 - Renamed the demo buttons to "Successful request" and "Flagged request".
 
 - Setup card title is now "First time setup runs for 8 days".
+
+- Mobile: fixed the setup card being unreachable (the app blocked scroll from reaching the page). Scrolling past the end of the app now continues down the page.
