@@ -29,3 +29,5 @@
 
 - Mobile: fixed the app sitting against the left edge (a max-width clamp shifted it), hid the in-app scrollbar, added space under the header, and stacked the demo toggle.
 - Renamed the demo buttons to "Successful request" and "Flagged request".
+
+- Setup card title is now "First time setup runs for 8 days".
