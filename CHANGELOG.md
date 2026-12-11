@@ -18,3 +18,9 @@
 - Checked at 360x640 and 390x844 (no horizontal overflow, no script errors), plus desktop.
 
 - Removed the "What the lender is doing right now" explainer from the owner view.
+
+## 2026-12-11 (app feel and copy)
+
+- Mobile: restored the app feel. The app now fills the screen under the tab bar, content scrolls inside it, the main button stays pinned at the bottom, and a Demo Clean/Flagged toggle sits at the top of the app.
+- Renamed the officer heading to "Pending drawdowns".
+- Copy pass across both views: shorter lede, setup steps, tracker steps, errors, officer checks and messages. "Inside/Outside policy" is now "Pass/Flagged".

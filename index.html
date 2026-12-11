@@ -46,7 +46,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .seg button[aria-selected=true]{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="logo">Sycamore<span>.ng</span> <span class="mut sm" style="font-weight:400;margin-left:6px">Working capital line prototype</span></div>
+  <div class="logo">Sycamore<span>.ng</span> <span class="mut sm" style="font-weight:400;margin-left:6px">Credit line prototype</span></div>
   <nav class="seg" role="tablist" aria-label="Choose a view">
     <button role="tab" data-v="owner" aria-selected="true">Business owner</button>
     <button role="tab" data-v="officer" aria-selected="false">Credit officer</button>
@@ -72,17 +72,17 @@ button:active:not(:disabled){transform:scale(.97)}
 <section class="wrap owner" id="v-owner">
   <div>
     <h1>Set up once. Draw in under 5 hours.</h1>
-    <p class="lede">Collateral, legal and committee approval happen once at setup. Each drawdown inside the limit is then checked automatically and paid the same day.</p>
+    <p class="lede">Approve once at setup. Every drawdown after that is checked automatically and paid the same day.</p>
     <div class="panel">
       <h3>Try a scenario</h3>
-      <p class="sm mut">Run the drawdown on the phone with either outcome.</p>
-      <div class="scen" id="scen"><button aria-pressed="true" data-s="clean">Clean request</button><button aria-pressed="false" data-s="flag">Request that gets flagged</button></div>
+      <p class="sm mut">Pick an outcome, then draw funds.</p>
+      <div class="scen" id="scen"><button aria-pressed="true" data-s="clean">Clean</button><button aria-pressed="false" data-s="flag">Flagged</button></div>
     </div>
     <div class="panel" style="margin-top:16px">
-      <h3>One time setup, about 8 days</h3>
+      <h3>Setup, about 8 days</h3>
       <ul class="setup" id="setup"></ul>
     </div>
-    <p class="sm mut" style="margin-top:12px">Sample business, rates and figures throughout.</p>
+    <p class="sm mut" style="margin-top:12px">Sample data.</p>
   </div>
 
 <style>
@@ -93,6 +93,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .pg{flex:1;display:flex;flex-direction:column;gap:14px;padding:10px 20px 22px;overflow:auto;overscroll-behavior:contain;animation:up .25s ease}
 .pg[hidden]{display:none}
 .ttl{font-size:22px;font-weight:700}
+.demo-m{display:none}
 .back{color:var(--blue);padding:0;min-height:32px;align-self:flex-start;font-weight:500}
 .bal{background:var(--ink);color:var(--panel);border-radius:20px;padding:18px}
 .bal .big{font-size:30px;font-weight:600;margin:2px 0 12px}
@@ -130,6 +131,7 @@ button:active:not(:disabled){transform:scale(.97)}
     <div class="sbar"><span class="num">9:41</span><span>5G</span></div>
 
     <div class="pg" id="p-home">
+      <div class="demo-m"><span>Demo</span><div class="scen" id="scen2"><button aria-pressed="true" data-s="clean">Clean</button><button aria-pressed="false" data-s="flag">Flagged</button></div></div>
       <div><p class="sm mut">Adeyemi Distribution Ltd</p><p class="ttl">Your credit line</p></div>
       <div class="bal">
         <span class="sm" style="opacity:.75">Available to draw</span>
@@ -143,7 +145,7 @@ button:active:not(:disabled){transform:scale(.97)}
       <p class="lbl">About this line</p>
       <div class="rows">
         <div><span class="mut">Interest</span><span>2.75% a month</span></div>
-        <div><span class="mut">Each drawdown repaid in</span><span>90 days</span></div>
+        <div><span class="mut">Repayment term</span><span>90 days</span></div>
         <div><span class="mut">Secured on</span><span>Ikeja warehouse</span></div>
         <div><span class="mut">Paid into</span><span>GTBank ending 4821</span></div>
       </div>
@@ -157,8 +159,8 @@ button:active:not(:disabled){transform:scale(.97)}
       <div class="err" id="err"></div>
       <p class="lbl">What is it for?</p>
       <div class="chips" id="purpose"><button aria-pressed="true">Stock purchase</button><button aria-pressed="false">Haulage</button><button aria-pressed="false">Payroll</button></div>
-      <label class="att">Attach supplier invoice (optional)<input type="file" id="inv" hidden></label>
-      <p class="sm mut" id="invtx" style="margin-top:-6px">An invoice can avoid a manual review.</p>
+      <label class="att">Attach invoice (optional)<input type="file" id="inv" hidden></label>
+      <p class="sm mut" id="invtx" style="margin-top:-6px">An invoice can skip manual review.</p>
       <div class="grow"></div>
       <button class="pri full" id="b-review">Review drawdown</button>
     </div>
@@ -167,9 +169,9 @@ button:active:not(:disabled){transform:scale(.97)}
       <button class="back" data-go="amount">‹ Edit</button>
       <p class="ttl">Check and confirm</p>
       <div class="rows" id="sum"></div>
-      <p class="sm mut">This drawdown is made under the master facility agreement you signed at setup. No new paperwork.</p>
+      <p class="sm mut">Covered by your signed facility agreement. No new paperwork.</p>
       <div class="grow"></div>
-      <button class="pri full" id="b-confirm">Confirm and request</button>
+      <button class="pri full" id="b-confirm">Confirm request</button>
     </div>
 
     <div class="pg" id="p-track" hidden>
@@ -230,19 +232,19 @@ th{font-size:12px;color:var(--mut);font-weight:500}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 18px 3px calc(8em + 18px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <section class="wrap off" id="v-officer" hidden>
-  <p class="sm mut">Credit operations, Lagos. Sample data.</p>
-  <h1>Drawdowns needing a decision</h1>
+  <p class="sm mut">Credit operations, Lagos</p>
+  <h1>Pending drawdowns</h1>
   <div class="kpis">
-    <div class="kpi"><span class="num" id="k-q"></span><span class="sm mut">Waiting for you</span></div>
-    <div class="kpi"><span class="num">14 of 17</span><span class="sm mut">Cleared automatically today</span></div>
-    <div class="kpi"><span class="num">2h 05m</span><span class="sm mut">Median time to cash this week, target under 5h</span></div>
+    <div class="kpi"><span class="num" id="k-q"></span><span class="sm mut">Pending</span></div>
+    <div class="kpi"><span class="num">14 of 17</span><span class="sm mut">Auto-cleared today</span></div>
+    <div class="kpi"><span class="num">2h 05m</span><span class="sm mut">Median time to cash (target 5h)</span></div>
   </div>
   <div class="cg">
-    <div class="box"><div class="bh">Queue, most urgent first</div><div id="queue"></div></div>
+    <div class="box"><div class="bh">Most urgent first</div><div id="queue"></div></div>
     <div class="box"><div class="det" id="det"></div></div>
   </div>
   <div class="box" style="margin-top:16px">
-    <div class="bh">Lines in setup, checked at full depth and never rushed</div>
+    <div class="bh">Lines in setup</div>
     <table class="stack"><thead><tr><th>Business</th><th>Limit</th><th>Progress</th><th>Current step</th></tr></thead><tbody id="pipe"></tbody></table>
   </div>
 </section>
@@ -259,11 +261,19 @@ th{font-size:12px;color:var(--mut);font-weight:500}
   .owner>div:first-child>p.sm{order:6;margin-top:0!important}
 }
 @media(max-width:600px){
-  .owner{gap:20px}
-  .phone{width:100%;height:auto;min-height:0;background:none;padding:0;border-radius:0;box-shadow:none}
-  .screen{height:auto;overflow:visible;border:1px solid var(--line);border-radius:20px}
+  /* full-screen app shell: the app fills the viewport under the tab bar, content scrolls inside it, the main button stays pinned */
+  :root{--hh:100px}
+  .owner{gap:20px;padding-top:0}
+  .owner>div:first-child>h1{order:2}.owner>div:first-child>.lede{order:3}
+  .owner>div:first-child>.panel:nth-of-type(1){display:none}
+  .owner>div:first-child>.panel:nth-of-type(2){order:4}.owner>div:first-child>p.sm{order:5}
+  .phone{order:1;width:auto;margin:0 calc(-1*max(4vw,16px));height:calc(100dvh - var(--hh));min-height:520px;background:none;padding:0;border-radius:0;box-shadow:none;scroll-margin-top:var(--hh)}
+  .screen{border-radius:0;border-bottom:1px solid var(--line);background:var(--panel)}
   .isl,.sbar{display:none}
-  .pg{overflow:visible;min-height:min(620px,calc(100dvh - 150px));padding:20px 16px 24px}
+  .pg{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .pg>.full:last-child{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--panel),0 -6px 14px 8px var(--panel);flex:none}
+  .demo-m{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px dashed var(--bar);border-radius:12px;font-size:12px;color:var(--mut)}
+  .demo-m .scen{margin:0;flex-wrap:nowrap}.demo-m .scen button{min-height:36px;padding:0 10px;font-size:13px}
   .top .wrap{padding-block:8px;gap:8px}
   .top .logo .mut{display:none}
   .seg{width:100%}.seg button{flex:1}
@@ -295,9 +305,9 @@ $$('.seg button').forEach(b=>b.addEventListener('click',()=>view(b.dataset.v)));
 addEventListener('hashchange',()=>view(location.hash==='#officer'?'officer':'owner'));
 view(location.hash==='#officer'?'officer':'owner');
 
-$('#setup').innerHTML=[['Bank accounts connected, 4 years read','Day 1'],['Warehouse inspected, valued at ₦160m','Day 5'],['Charge registered and perfected','Day 7'],['Master facility agreement signed','Day 7'],['₦100m limit approved by committee','Day 8']]
+$('#setup').innerHTML=[['Bank accounts connected','Day 1'],['Warehouse valued at ₦160m','Day 5'],['Charge registered','Day 7'],['Facility agreement signed','Day 7'],['₦100m limit approved','Day 8']]
  .map(s=>`<li><span class="ck">✓</span><span>${s[0]}</span><span class="num mut sm">${s[1]}</span></li>`).join('');
-$$('#scen button').forEach(b=>b.addEventListener('click',()=>{scen=b.dataset.s;$$('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$$('[data-s]').forEach(b=>b.addEventListener('click',()=>{scen=b.dataset.s;$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen))}));
 
 const mob=matchMedia('(max-width:600px)');
 function page(p){$$('.pg').forEach(e=>{e.hidden=e.id!=='p-'+p;if(!e.hidden)e.scrollTop=0});
@@ -315,7 +325,7 @@ const amt=()=>Number($('#amt').value.replace(/[^0-9]/g,''));
 function setAmt(a){$('#amt').value=a?N(a):'';check()}
 function check(){
   const a=amt(),left=LIMIT-used();let m='';
-  if(!a)m='Enter an amount.';else if(a<1e6)m='The smallest drawdown is ₦1,000,000.';else if(a>left)m='You have '+N(left)+' available.';
+  if(!a)m='Enter an amount.';else if(a<1e6)m='Minimum ₦1,000,000.';else if(a>left)m='Only '+N(left)+' available.';
   $('#err').textContent=m;$('#b-review').disabled=!!m;
   const opts=[10e6,25e6,50e6].filter(x=>x<left).concat([left]);
   $('#quick').innerHTML=opts.map(x=>`<button aria-pressed="${x===a}" data-a="${x}">${x===left?'All '+M(x):M(x)}</button>`).join('');
@@ -325,22 +335,22 @@ function check(){
 $('#amt').addEventListener('input',()=>setAmt(amt()));
 $('#b-draw').addEventListener('click',()=>{page('amount');setAmt(Math.min(40e6,LIMIT-used()))});
 $$('#purpose button').forEach(b=>b.addEventListener('click',()=>$$('#purpose button').forEach(x=>x.setAttribute('aria-pressed',x===b))));
-$('#inv').addEventListener('change',e=>{const f=e.target.files[0];$('#invtx').textContent=f?'Attached: '+f.name:'An invoice can avoid a manual review.'});
+$('#inv').addEventListener('change',e=>{const f=e.target.files[0];$('#invtx').textContent=f?'Attached: '+f.name:'An invoice can skip manual review.'});
 
 $('#b-review').addEventListener('click',()=>{
   if(!check())return;const a=amt(),int=a*RATE*DAYS/30,due=new Date();due.setDate(due.getDate()+DAYS);
   const purpose=$('#purpose [aria-pressed=true]').textContent;
-  $('#sum').innerHTML=[['You receive',N(a)],['Paid into','GTBank ending 4821'],['For',purpose],['Interest, 90 days at 2.75% a month',N(int)],['Repay by',fmtDate(due)],['Total to repay',N(a+int)]]
+  $('#sum').innerHTML=[['You receive',N(a)],['Paid into','GTBank ending 4821'],['For',purpose],['Interest (90 days)',N(int)],['Repay by',fmtDate(due)],['Total to repay',N(a+int)]]
    .map((r,i)=>`<div class="${i===5?'tot':''}"><span class="${i===5?'':'mut'}">${r[0]}</span><span class="${/₦/.test(r[1])?'num':''}">${r[1]}</span></div>`).join('');
   page('review');
 });
 
-const S={clean:[['Request received','Logged under your facility',0,'Request logged. No paperwork needed.'],['Cash flow checked','Last 30 days in line with 4 year pattern',30,'Reading the last 30 days of bank data against the 12 month average.'],['Credit bureau refreshed','No new loans since setup',50,'Checking the credit bureau for any new loans since setup.'],['Credit officer signed off','Inside delegated limit',110,'A credit officer reviews the automated checks and signs off.'],['Money sent','Booked to your line',130,'Payout sent and booked to the line.']],
- flag:[['Request received','Logged under your facility',0,'Request logged.'],['Cash flow checked','Inflows lower than usual this month',30,'Last 30 days of inflows are 38% below the 12 month average. Flag raised.'],['Sent for full review','A credit officer is reviewing',30,'The request leaves the automatic path. An officer reviews it in full and calls the business.']]};
+const S={clean:[['Request received','Logged',0],['Cash flow checked','In line with 4-year pattern',30],['Credit bureau refreshed','No new loans',50],['Credit officer signed off','Within limit',110],['Money sent','Booked to your line',130]],
+ flag:[['Request received','Logged',0],['Cash flow checked','Inflows lower than usual',30],['Sent for full review','An officer is reviewing',30]]};
 function runTrack(){
   const a=amt(),start=new Date(),steps=S[scen],end=steps[steps.length-1][2];let min=0;
   const eta=new Date(start.getTime()+5*3600e3);
-  $('#eta').textContent=scen==='clean'?'Expected by '+fmtTime(eta)+' today. Demo: one second is ten minutes.':'Demo: one second is ten minutes.';
+  $('#eta').textContent=scen==='clean'?'Expected by '+fmtTime(eta)+' · demo: 1s = 10 min':'Demo: 1s = 10 min';
   $('#msg').hidden=true;$('#b-home').hidden=true;$('#tl').innerHTML='';page('track');
   const draw=()=>{
     $('#clock').textContent=hm(min);
@@ -354,7 +364,7 @@ function runTrack(){
     if(min>=end){min=end;clearInterval(timer);
       if(scen==='clean'){const due=new Date();due.setDate(due.getDate()+DAYS);draws.push({a,due});home();
         $('#msg').className='msg ok';$('#msg').innerHTML=`<b class="num">${N(a)}</b> sent to GTBank ending 4821 in ${hm(end)}. Repay by ${fmtDate(due)}.`}
-      else{$('#msg').className='msg hold';$('#msg').innerHTML='<b>We need a closer look.</b> Your inflows this month are lower than usual. A credit officer will call you within 2 hours. Your line is still open.'}
+      else{$('#msg').className='msg hold';$('#msg').innerHTML='<b>We need a closer look.</b> An officer will call within 2 hours. Your line stays open.'}
       $('#msg').hidden=false;$('#b-home').hidden=false}
     draw()},1000);
 }
@@ -381,26 +391,26 @@ function render(){
       <div class="qr sm mut" style="margin-top:2px"><span class="num">${N(q.a)}</span><span class="num">${hm(q.left)} left</span></div><div class="sla"><i style="width:${q.left/300*100}%"></i></div></button>`}).join('');
   $$('.qi').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;render()}));
   const q=Q[sel],d=dec[sel];
-  const rec=q.flags?`<div class="rec fl"><b>Recommend full review.</b> ${q.flags} of 4 checks are outside policy.</div>`
-    :`<div class="rec ok"><b>Recommend approve.</b> All checks are inside policy. It needs you only because it is above ${M(T.auto)}.</div>`;
+  const rec=q.flags?`<div class="rec fl"><b>Recommend full review.</b> ${q.flags} of 4 checks failed.</div>`
+    :`<div class="rec ok"><b>Recommend approve.</b> All checks pass. It needs you only because it is above ${M(T.auto)}.</div>`;
   const flowBad=q.ratio<T.flow,max=Math.max(...q.inf);
   $('#det').innerHTML=`<div class="qr"><span class="sm mut">${q.b}</span><span class="num sm mut">${hm(q.left)} left of 5h</span></div>
    <div class="num" style="font-size:32px;font-weight:600">${N(q.a)}</div>${rec}
-   <div class="chk"><div class="hd"><b>Monthly inflows</b><span class="pill ${flowBad?'p-a':'p-b'}">${flowBad?'Outside policy':'Inside policy'}</span></div>
-    <p class="v">Last 30 days <span class="num">${M(q.inf[11]*1e6)}</span>, which is ${Math.round(q.ratio*100)}% of the 12 month average of <span class="num">${M(q.avg*1e6)}</span>. Policy minimum 75%.</p>
+   <div class="chk"><div class="hd"><b>Monthly inflows</b><span class="pill ${flowBad?'p-a':'p-b'}">${flowBad?'Flagged':'Pass'}</span></div>
+    <p class="v">Last 30 days <span class="num">${M(q.inf[11]*1e6)}</span>, ${Math.round(q.ratio*100)}% of the 12-month average (<span class="num">${M(q.avg*1e6)}</span>). Minimum 75%.</p>
     <div class="months">${q.inf.map((x,i)=>`<i class="${i===11?'last'+(flowBad?' bad':''):''}" style="height:${x/max*100}%" title="${M(x*1e6)}"></i>`).join('')}</div>
     <div class="mlab"><span>12 months ago</span><span>Last 30 days</span></div></div>
-   <div class="chk"><div class="hd"><b>Collateral cover after drawdown</b><span class="pill ${q.cov<T.cover?'p-a':'p-b'}">${q.cov<T.cover?'Outside policy':'Inside policy'}</span></div>
-    <p class="v"><span class="num">${M(q.col)}</span> collateral against <span class="num">${M(q.after)}</span> drawn, so <span class="num">${q.cov.toFixed(1)}</span> times. Policy minimum 1.5 times.</p>
+   <div class="chk"><div class="hd"><b>Collateral cover</b><span class="pill ${q.cov<T.cover?'p-a':'p-b'}">${q.cov<T.cover?'Flagged':'Pass'}</span></div>
+    <p class="v"><span class="num">${M(q.col)}</span> collateral on <span class="num">${M(q.after)}</span> drawn: <span class="num">${q.cov.toFixed(1)}x</span>. Minimum 1.5x.</p>
     ${gauge(q.cov,4,T.cover,q.cov<T.cover,'0','1.5x minimum','4x')}</div>
-   <div class="chk"><div class="hd"><b>Line used after drawdown</b><span class="pill ${q.ut>T.util?'p-a':'p-b'}">${q.ut>T.util?'Outside policy':'Inside policy'}</span></div>
-    <p class="v"><span class="num">${M(q.after)}</span> of <span class="num">${M(q.lim)}</span>, so ${Math.round(q.ut*100)}%. Review above 80%.</p>
+   <div class="chk"><div class="hd"><b>Line used</b><span class="pill ${q.ut>T.util?'p-a':'p-b'}">${q.ut>T.util?'Flagged':'Pass'}</span></div>
+    <p class="v"><span class="num">${M(q.after)}</span> of <span class="num">${M(q.lim)}</span> (${Math.round(q.ut*100)}%). Review above 80%.</p>
     ${gauge(q.ut,1,T.util,q.ut>T.util,'0%','80%','100%')}</div>
-   <div class="chk"><div class="hd"><b>Credit bureau</b><span class="pill ${q.bok?'p-b':'p-a'}">${q.bok?'Inside policy':'Outside policy'}</span></div><p class="v">${q.bureau}.</p></div>
-   <div class="chk"><div class="hd"><b>Director screening</b><span class="pill p-b">Inside policy</span></div><p class="v">Both directors clear on sanctions and watchlists.</p></div>
-   ${d?`<div class="acts"><span class="pill p-g" style="padding:10px 14px">${d}${why[sel]?': '+why[sel]:''}</span><button class="sec" id="undo">Undo</button></div><p class="log">Logged at ${fmtTime(new Date())} by you, for audit.</p>`
+   <div class="chk"><div class="hd"><b>Credit bureau</b><span class="pill ${q.bok?'p-b':'p-a'}">${q.bok?'Pass':'Flagged'}</span></div><p class="v">${q.bureau}.</p></div>
+   <div class="chk"><div class="hd"><b>Director screening</b><span class="pill p-b">Pass</span></div><p class="v">Directors clear on sanctions.</p></div>
+   ${d?`<div class="acts"><span class="pill p-g" style="padding:10px 14px">${d}${why[sel]?': '+why[sel]:''}</span><button class="sec" id="undo">Undo</button></div><p class="log">Logged at ${fmtTime(new Date())} for audit.</p>`
     :`<div class="acts"><button class="pri" id="ap">Approve and pay</button><button class="sec" id="fr">Send to full review</button></div>
-      <div id="whybox" hidden><p class="sm mut" style="margin-top:14px">Choose a reason. The business sees a plain message, not the reason code.</p>
+      <div id="whybox" hidden><p class="sm mut" style="margin-top:14px">Pick a reason. The business won't see it.</p>
       <div class="why">${['Falling inflows','New outside loan','Line nearly full','Other'].map(w=>`<button aria-pressed="false">${w}</button>`).join('')}</div>
       <div class="acts"><button class="pri" id="frgo" disabled>Confirm full review</button></div></div>`}`;
   if(d){$('#undo').onclick=()=>{delete dec[sel];delete why[sel];render()};return}
@@ -411,7 +421,7 @@ function render(){
 }
 render();
 
-const P=[['Chuks Building Supplies','₦120m',5,'Approved, line goes live tomorrow'],['Ade Foods Ibadan','₦80m',3,'Waiting for committee sitting on Tuesday'],['Lagos Cold Chain Ltd','₦60m',1,'Warehouse inspection, day 2 of 5']];
+const P=[['Chuks Building Supplies','₦120m',5,'Live tomorrow'],['Ade Foods Ibadan','₦80m',3,'Committee on Tuesday'],['Lagos Cold Chain Ltd','₦60m',1,'Inspection, day 2 of 5']];
 $('#pipe').innerHTML=P.map(p=>`<tr><td>${p[0]}</td><td class="num">${p[1]}</td><td><span class="stg">${[1,2,3,4,5].map(i=>`<i class="${i<=p[2]?'on':''}"></i>`).join('')}</span></td><td>${p[3]}</td></tr>`).join('');
 }
 </script>
