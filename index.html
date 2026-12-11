@@ -74,7 +74,7 @@ button:active:not(:disabled){transform:scale(.97)}
     <div class="panel">
       <h3>Try a scenario</h3>
       <p class="sm mut">Pick an outcome, then draw funds.</p>
-      <div class="scen" id="scen"><button aria-pressed="true" data-s="clean">Clean</button><button aria-pressed="false" data-s="flag">Flagged</button></div>
+      <div class="scen" id="scen"><button aria-pressed="true" data-s="clean">Successful request</button><button aria-pressed="false" data-s="flag">Flagged request</button></div>
     </div>
     <div class="panel" style="margin-top:16px">
       <h3>Setup, about 8 days</h3>
@@ -129,7 +129,7 @@ button:active:not(:disabled){transform:scale(.97)}
     <div class="sbar"><span class="num">9:41</span><span>5G</span></div>
 
     <div class="pg" id="p-home">
-      <div class="demo-m"><span>Demo</span><div class="scen" id="scen2"><button aria-pressed="true" data-s="clean">Clean</button><button aria-pressed="false" data-s="flag">Flagged</button></div></div>
+      <div class="demo-m"><span>Demo</span><div class="scen" id="scen2"><button aria-pressed="true" data-s="clean">Successful request</button><button aria-pressed="false" data-s="flag">Flagged request</button></div></div>
       <div><p class="sm mut">Adeyemi Distribution Ltd</p><p class="ttl">Your credit line</p></div>
       <div class="bal">
         <span class="sm" style="opacity:.75">Available to draw</span>
@@ -265,13 +265,13 @@ th{font-size:12px;color:var(--mut);font-weight:500}
   .owner>div:first-child>h1{order:2}.owner>div:first-child>.lede{order:3}
   .owner>div:first-child>.panel:nth-of-type(1){display:none}
   .owner>div:first-child>.panel:nth-of-type(2){order:4}.owner>div:first-child>p.sm{order:5}
-  .phone{order:1;width:auto;margin:0 calc(-1*max(4vw,16px));height:calc(100dvh - var(--hh));min-height:520px;background:none;padding:0;border-radius:0;box-shadow:none;scroll-margin-top:var(--hh)}
+  .phone{order:1;width:auto;max-width:none;margin:0 calc(-1*max(4vw,16px));height:calc(100dvh - var(--hh));min-height:520px;background:none;padding:0;border-radius:0;box-shadow:none;scroll-margin-top:var(--hh)}
   .screen{border-radius:0;border-bottom:1px solid var(--line);background:var(--panel)}
   .isl,.sbar{display:none}
-  .pg{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .pg{padding:24px 16px calc(16px + env(safe-area-inset-bottom));scrollbar-width:none}.pg::-webkit-scrollbar{display:none}
   .pg>.full:last-child{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--panel),0 -6px 14px 8px var(--panel);flex:none}
-  .demo-m{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px dashed var(--bar);border-radius:12px;font-size:12px;color:var(--mut)}
-  .demo-m .scen{margin:0;flex-wrap:nowrap}.demo-m .scen button{min-height:36px;padding:0 10px;font-size:13px}
+  .demo-m{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;border:1px dashed var(--bar);border-radius:12px;font-size:12px;color:var(--mut)}
+  .demo-m .scen{margin:0;flex-wrap:nowrap;gap:8px}.demo-m .scen button{flex:1;min-height:40px;padding:0 8px;font-size:13px}
   .top .wrap{padding-block:8px;gap:8px}
   .top .logo .mut{display:none}
   .seg{width:100%}.seg button{flex:1}

@@ -26,3 +26,6 @@
 - Copy pass across both views: shorter lede, setup steps, tracker steps, errors, officer checks and messages. "Inside/Outside policy" is now "Pass/Flagged".
 
 - Removed the owner-view headline and intro text.
+
+- Mobile: fixed the app sitting against the left edge (a max-width clamp shifted it), hid the in-app scrollbar, added space under the header, and stacked the demo toggle.
+- Renamed the demo buttons to "Successful request" and "Flagged request".
