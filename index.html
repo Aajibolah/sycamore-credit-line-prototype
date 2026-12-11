@@ -71,7 +71,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .behind p{font-size:14px;margin-top:6px}
 </style>
 <main>
-<section class="wrap owner" id="owner">
+<section class="wrap owner" id="v-owner">
   <div>
     <h1>Set up once. Draw in under 5 hours.</h1>
     <p class="lede">Collateral, legal and committee approval happen once at setup. Each drawdown inside the limit is then checked automatically and paid the same day.</p>
@@ -104,7 +104,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .rows{border:1px solid var(--line);border-radius:14px}
 .rows>div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:14px}
 .rows>div+div{border-top:1px solid var(--line)}
-.rows .tot{font-weight:700}
+.rows .tot{font-weight:700}.rows>div>span:last-child{text-align:right;flex:none;max-width:60%}.rows>div>span.num{max-width:none}
 .lbl{font-size:13px;color:var(--mut);margin-bottom:-6px}
 .amt{font-size:34px;font-weight:600;border:0;border-bottom:2px solid var(--blue);border-radius:0;background:none;padding:4px 0;width:100%;outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -232,7 +232,7 @@ th{font-size:12px;color:var(--mut);font-weight:500}
 .stg{display:flex;gap:4px}.stg i{width:22px;height:6px;border-radius:3px;background:var(--line)}.stg i.on{background:var(--blue)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 18px 3px calc(8em + 18px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
-<section class="wrap off" id="officer" hidden>
+<section class="wrap off" id="v-officer" hidden>
   <p class="sm mut">Credit operations, Lagos. Sample data.</p>
   <h1>Drawdowns needing a decision</h1>
   <div class="kpis">
@@ -250,6 +250,34 @@ th{font-size:12px;color:var(--mut);font-weight:500}
   </div>
 </section>
 </main>
+<style>
+/* MOBILE: on a real phone drop the device mock-up so the app uses the whole screen and the page scrolls once */
+@media(max-width:860px){
+  .owner>div:first-child{display:contents}
+  .owner>div:first-child>h1{order:1}
+  .owner>div:first-child>.lede{order:2;margin:0}
+  .owner>div:first-child>.panel:nth-of-type(1){order:3}
+  .phone{order:4;margin:0;scroll-margin-top:72px}
+  .owner>div:first-child>.panel:nth-of-type(2){order:5;margin-top:0!important}
+  .owner>div:first-child>p.sm{order:6;margin-top:0!important}
+}
+@media(max-width:600px){
+  .owner{gap:20px}
+  .phone{width:100%;height:auto;min-height:0;background:none;padding:0;border-radius:0;box-shadow:none}
+  .screen{height:auto;overflow:visible;border:1px solid var(--line);border-radius:20px}
+  .isl,.sbar{display:none}
+  .pg{overflow:visible;min-height:min(620px,calc(100dvh - 150px));padding:20px 16px 24px}
+  .top .wrap{padding-block:8px;gap:8px}
+  .top .logo .mut{display:none}
+  .seg{width:100%}.seg button{flex:1}
+}
+@media(pointer:coarse){
+  .seg button{min-height:44px}
+  .chips button,.scen button,.why button{min-height:44px}
+  .back{min-height:44px;min-width:56px}
+  .att,.qi{min-height:48px}
+}
+</style>
 
 <script>
 {
@@ -263,7 +291,7 @@ const LIMIT=100e6,RATE=.0275,DAYS=90;
 let draws=[{a:15e6,due:new Date(2027,0,20)}],scen='clean',timer=null;
 const used=()=>draws.reduce((s,d)=>s+d.a,0);
 
-function view(v){$('#owner').hidden=v!=='owner';$('#officer').hidden=v!=='officer';
+function view(v){$('#v-owner').hidden=v!=='owner';$('#v-officer').hidden=v!=='officer';
   $$('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>view(b.dataset.v)));
@@ -274,7 +302,9 @@ $('#setup').innerHTML=[['Bank accounts connected, 4 years read','Day 1'],['Wareh
  .map(s=>`<li><span class="ck">✓</span><span>${s[0]}</span><span class="num mut sm">${s[1]}</span></li>`).join('');
 $$('#scen button').forEach(b=>b.addEventListener('click',()=>{scen=b.dataset.s;$$('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 
+const mob=matchMedia('(max-width:600px)');
 function page(p){$$('.pg').forEach(e=>{e.hidden=e.id!=='p-'+p;if(!e.hidden)e.scrollTop=0});
+  if(mob.matches)$('.phone').scrollIntoView({behavior:'smooth',block:'start'});
   if(p==='amount')setTimeout(()=>{const i=$('#amt');i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)},50)}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.go)));
 function home(){

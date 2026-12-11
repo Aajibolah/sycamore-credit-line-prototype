@@ -7,3 +7,12 @@
 - Reduced-motion users get no animation or smooth scrolling.
 - Added `README.md` and a GitHub Pages workflow (`.github/workflows/pages.yml`) so a push to `main` deploys.
 - Created a standalone git repo for this folder.
+
+## 2026-12-11 (mobile review)
+
+- Phones (600px and under): dropped the device mock-up so the app uses the full screen and the page scrolls once; scenario picker now sits above the app.
+- Each step on mobile scrolls the app into view and focuses the amount field.
+- Fixed money figures touching the right edge on the review screen.
+- All tap targets are at least 44px on touch devices.
+- Fixed the page opening scrolled down and tab taps scrolling the page: the URL hash matched the section ids.
+- Checked at 360x640 and 390x844 (no horizontal overflow, no script errors), plus desktop.
