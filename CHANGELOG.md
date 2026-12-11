@@ -16,3 +16,5 @@
 - All tap targets are at least 44px on touch devices.
 - Fixed the page opening scrolled down and tab taps scrolling the page: the URL hash matched the section ids.
 - Checked at 360x640 and 390x844 (no horizontal overflow, no script errors), plus desktop.
+
+- Removed the "What the lender is doing right now" explainer from the owner view.

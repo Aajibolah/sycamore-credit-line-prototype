@@ -67,8 +67,6 @@ button:active:not(:disabled){transform:scale(.97)}
 .setup{list-style:none;padding:0;margin:8px 0 0}
 .setup li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
 .ck{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;display:grid;place-items:center}
-.behind{margin-top:16px}
-.behind p{font-size:14px;margin-top:6px}
 </style>
 <main>
 <section class="wrap owner" id="v-owner">
@@ -79,7 +77,6 @@ button:active:not(:disabled){transform:scale(.97)}
       <h3>Try a scenario</h3>
       <p class="sm mut">Run the drawdown on the phone with either outcome.</p>
       <div class="scen" id="scen"><button aria-pressed="true" data-s="clean">Clean request</button><button aria-pressed="false" data-s="flag">Request that gets flagged</button></div>
-      <div class="behind"><h3>What the lender is doing right now</h3><p id="behind" class="mut">Waiting for a request.</p></div>
     </div>
     <div class="panel" style="margin-top:16px">
       <h3>One time setup, about 8 days</h3>
@@ -351,13 +348,12 @@ function runTrack(){
     if($('#tl').children.length!==steps.length)$('#tl').innerHTML=steps.map(s=>`<li><span class="d"></span><span><b>${s[0]}</b><span class="s">${s[1]}</span></span><span class="num sm mut"></span></li>`).join('');
     [...$('#tl').children].forEach((li,i)=>{const s=steps[i],done=min>=s[2]&&!(scen==='flag'&&i===steps.length-1),hold=scen==='flag'&&i===steps.length-1&&min>=s[2],now=!done&&!hold&&i===cur+1;
       li.className=hold?'hold':done?'ok':now?'now':'';li.lastElementChild.textContent=done?hm(s[2]):''});
-    $('#behind').textContent=steps[Math.min(cur+(min>=end?0:1),steps.length-1)][3];
   };
   draw();clearInterval(timer);
   timer=setInterval(()=>{min+=10;
     if(min>=end){min=end;clearInterval(timer);
       if(scen==='clean'){const due=new Date();due.setDate(due.getDate()+DAYS);draws.push({a,due});home();
-        $('#msg').className='msg ok';$('#msg').innerHTML=`<b class="num">${N(a)}</b> sent to GTBank ending 4821 in ${hm(end)}. Repay by ${fmtDate(due)}.`;$('#behind').textContent='Done. Money sent and booked to the line.'}
+        $('#msg').className='msg ok';$('#msg').innerHTML=`<b class="num">${N(a)}</b> sent to GTBank ending 4821 in ${hm(end)}. Repay by ${fmtDate(due)}.`}
       else{$('#msg').className='msg hold';$('#msg').innerHTML='<b>We need a closer look.</b> Your inflows this month are lower than usual. A credit officer will call you within 2 hours. Your line is still open.'}
       $('#msg').hidden=false;$('#b-home').hidden=false}
     draw()},1000);
